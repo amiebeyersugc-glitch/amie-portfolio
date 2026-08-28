@@ -479,14 +479,24 @@
     // autoplaying sound on hover, so a click is needed for audio).
     document.querySelectorAll('.clip-frame[data-video="1"] video').forEach(vid => {
       const card = vid.closest('.clip-card');
+      showFirstFrame(vid);
       card.addEventListener('mouseenter', () => { if (vid.paused) vid.play().catch(()=>{}); });
-      card.addEventListener('mouseleave', () => { if (vid.muted) { vid.pause(); vid.currentTime = 0; } });
+      card.addEventListener('mouseleave', () => { if (vid.muted) { vid.pause(); vid.currentTime = 0.1; } });
       card.addEventListener('click', () => {
         if (vid.paused) { vid.muted = false; vid.play().catch(()=>{}); }
         else { vid.pause(); vid.muted = true; }
       });
     });
   }
+
+  // Forces the browser to render the video's first frame as a static
+  // thumbnail (instead of a blank black box) without playing it.
+  function showFirstFrame(vid){
+    vid.addEventListener('loadedmetadata', () => {
+      try { vid.currentTime = Math.min(0.1, (vid.duration || 1) / 2); } catch(e){}
+    }, { once: true });
+  }
+
 
   function renderFilters(){
     const typeWrap = document.getElementById('typeFilters');
@@ -564,6 +574,7 @@
   const heroVideo = document.getElementById('heroVideo');
   const heroCard = document.getElementById('heroPhoneCard');
   if (heroVideo && heroCard) {
+    showFirstFrame(heroVideo);
     heroCard.addEventListener('mouseenter', () => { if (heroVideo.paused && heroVideo.ended === false) heroVideo.play().catch(()=>{}); });
     heroCard.addEventListener('mouseleave', () => { if (heroVideo.muted && !heroVideo.ended) { heroVideo.pause(); } });
     heroCard.addEventListener('click', () => {
