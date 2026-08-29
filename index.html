@@ -104,6 +104,13 @@
   .btn-outline:hover{ transform:translateY(-2px); border-color:var(--warm-white); }
 
   .hero-card-wrap{ position:relative; display:flex; justify-content:center; }
+  @media (max-width:720px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero h1 br.brk-soft{ display:none; }
+    .hero-card-wrap{ margin-top:2.5rem; }
+    .hero-ctas{ width:100%; }
+    .hero-ctas .btn{ flex:1 1 auto; justify-content:center; }
+  }
   .phone-card{ width:210px; aspect-ratio:9/16; border-radius:22px; background:linear-gradient(165deg, var(--berry), var(--black) 78%); position:relative; box-shadow:0 26px 54px -18px rgba(0,0,0,0.6); transform:rotate(-5deg); transition:transform 0.5s ease; overflow:hidden; border:5px solid rgba(255,249,248,0.14); }
   .phone-card:hover{ transform:rotate(-1deg) scale(1.02); }
   .phone-play{ display:none; }
@@ -178,7 +185,7 @@
   .timeline-title{ font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:500; margin-bottom:0.6rem; }
   .timeline-copy{ font-size:0.85rem; color:rgba(0,0,0,0.65); line-height:1.55; }
   @media (max-width:900px){
-    .timeline{ grid-template-columns:1fr; }
+    .timeline{ grid-template-columns:1fr; margin-top:2rem; }
     .timeline-step{ border-left:none; border-top:1px solid rgba(0,0,0,0.14); padding:1.8rem 0 0; margin-top:1.8rem; }
     .timeline-step:first-child{ border-top:none; margin-top:0; padding-top:0; }
   }
@@ -227,7 +234,7 @@
   <div class="wrap">
     <div class="hero-copy reveal">
       <p class="eyebrow hero-eyebrow">UK UGC Creator · South Wales</p>
-      <h1>Hi, I'm Amie.<br>Real life makes<br><em>better content</em>.</h1>
+      <h1>Hi, I'm Amie.<br>Real life makes <br class="brk-soft"><em>better content</em>.</h1>
       <p class="lede">Thoughtful UGC built around your brand, your audience and how people actually talk.</p>
       <div class="hero-ctas">
         <a href="#work" class="btn btn-solid">View my work</a>
@@ -283,7 +290,7 @@
       <p class="eyebrow about-eyebrow">About</p>
       <p class="about-lead">I'm Amie, a South Wales based UGC creator creating content across wellness, lifestyle, haircare, home, pets and tech.</p>
       <p>My content is grounded in real life experiences. I'm a mum of four, I work in the NHS, I'm in my 40s, I have curly hair, a Labrador, a kitten, a home that's usually mid-DIY project and enough everyday life to give me plenty to work with.</p>
-      <p>I've completed 50 approved UGC collaborations, from talking-head and testimonial content to product demos, paid ads, voiceovers and lifestyle-led concepts.</p>
+      <p>I've completed 50 paid brand collaborations, from talking-head and testimonial content to product demos, paid ads, voiceovers and lifestyle-led concepts.</p>
       <p>More than 20 years working in the NHS has taught me how to communicate clearly, listen properly and put people at ease. That naturally comes through on camera in a warm, trustworthy delivery that feels like a conversation rather than a sales pitch.</p>
       <p>I bring that same approach to every brief: understand the audience, find the real-life angle and create content that feels natural while still doing the job the brand needs it to do.</p>
       <div class="stat-row" id="aboutStats"></div>
@@ -422,7 +429,7 @@
   // Update the "49" below to "50+" (or whatever the current count is)
   // whenever pending projects get approved. Nothing else needs to change.
   const ABOUT_STATS = [
-    { num:"50", label:"Approved UGC Collaborations" },
+    { num:"50", label:"Paid Brand Collaborations" },
     { num:"20+", label:"Years NHS Experience" },
     { num:"UK", label:"Creator" },
     { num:"South Wales", label:"Based" },
