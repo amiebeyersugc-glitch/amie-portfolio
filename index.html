@@ -138,6 +138,11 @@
   .hero h1 .line{ display:block; }
   .hero .lede{ margin-top:1.4rem; max-width:38ch; font-size:1.06rem; color:var(--ink-soft); }
   .hero-ctas{ margin-top:2.1rem; display:flex; gap:0.8rem; flex-wrap:wrap; }
+  .intro-link{ margin-top:1.3rem; display:inline-flex; align-items:center; gap:0.6rem; background:none; border:0; padding:0; cursor:pointer;
+    font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--berry); }
+  .intro-link .dot-play{ width:30px; height:30px; border-radius:50%; border:1px solid var(--berry); display:grid; place-items:center; transition:background 0.3s var(--ease), color 0.3s var(--ease); }
+  .intro-link .dot-play svg{ width:10px; height:10px; margin-left:2px; }
+  .intro-link:hover .dot-play{ background:var(--berry); color:var(--warm-white); }
 
   .hero-visual{ position:relative; justify-self:center; width:min(100%, 360px); padding:1.5rem 1.5rem 2.5rem; }
   .hero-visual .backing{
@@ -156,16 +161,16 @@
   .hero-photo img{ width:100%; height:100%; object-fit:cover; }
   .hero-note{
     position:absolute; right:95%; bottom:3.2rem; z-index:2; white-space:nowrap;
-    font-size:1.55rem; color:var(--berry); transform:rotate(-7deg); text-align:right;
+    font-size:1.2rem; color:var(--berry); transform:rotate(-7deg); text-align:right;
     display:flex; flex-direction:column; align-items:flex-end; gap:0.15rem;
   }
-  .hero-note svg{ width:44px; height:26px; margin-right:-0.6rem; }
+  .hero-note svg{ width:36px; height:22px; margin-right:-0.5rem; }
   @media (max-width:880px){
     .hero-panel{ grid-template-columns:1fr; }
-    .hero-visual{ width:min(78%, 320px); margin-top:0.5rem; padding-bottom:5.6rem; }
-    .hero-visual .backing{ bottom:6.1rem; }
-    .hero-visual .sun{ bottom:4.3rem; width:40%; }
-    .hero-note{ right:auto; left:0; bottom:0.3rem; align-items:flex-start; text-align:left; font-size:1.3rem; transform:rotate(-4deg); }
+    .hero-visual{ width:min(78%, 320px); margin-top:0.5rem; padding-bottom:4.6rem; }
+    .hero-visual .backing{ bottom:5.1rem; }
+    .hero-visual .sun{ bottom:3.3rem; width:40%; }
+    .hero-note{ right:auto; left:0; bottom:0.3rem; align-items:flex-start; text-align:left; font-size:1.05rem; transform:rotate(-4deg); }
     .hero-note svg{ display:none; }
   }
   @media (max-width:520px){
@@ -203,6 +208,7 @@
   .filter-btn:hover{ border-color:var(--berry); color:var(--berry); }
   .filter-btn.active{ background:var(--berry); border-color:var(--berry); color:var(--warm-white); }
 
+  .work .wrap{ max-width:1100px; }
   .grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:2.8rem 1.8rem; margin-top:2.8rem; }
   @media (max-width:980px){ .grid{ grid-template-columns:repeat(2, 1fr); gap:2.4rem 1.6rem; } }
   @media (max-width:560px){ .grid{ gap:1.9rem 1rem; } }
@@ -326,6 +332,7 @@
         <a href="#work" class="pill pill-fill">View my work</a>
         <a href="#contact" class="pill pill-line">Work with me</a>
       </div>
+      <button type="button" class="intro-link" id="introLink"><span class="dot-play"><svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg></span>Watch my intro · 45 sec</button>
     </div>
     <div class="hero-visual reveal">
       <div class="backing"></div>
@@ -658,6 +665,12 @@
   renderTestimonials();
   renderAboutStats();
   setUpVideo(document.getElementById('introFrame'), document.getElementById('introVideo'));
+  // Hero link: scroll to the intro card in About and start it with sound
+  document.getElementById('introLink').addEventListener('click', () => {
+    const frame = document.getElementById('introFrame'), vid = document.getElementById('introVideo');
+    frame.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    pauseAllVideos(vid); vid.muted = false; vid.play().catch(()=>{});
+  });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('reduced-motion');
 
