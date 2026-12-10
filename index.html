@@ -113,7 +113,8 @@
   }
   .phone-card{ width:210px; aspect-ratio:9/16; border-radius:22px; background:linear-gradient(165deg, var(--berry), var(--black) 78%); position:relative; box-shadow:0 26px 54px -18px rgba(0,0,0,0.6); transform:rotate(-5deg); transition:transform 0.5s ease; overflow:hidden; border:5px solid rgba(255,249,248,0.14); }
   .phone-card:hover{ transform:rotate(-1deg) scale(1.02); }
-  .phone-play{ display:none; }
+  .phone-play{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(255,249,248,0.88); display:flex; align-items:center; justify-content:center; z-index:2; pointer-events:none; transition:opacity 0.2s ease; }
+  .phone-card.is-playing .phone-play{ opacity:0; }
   .phone-play svg{ width:16px; height:16px; margin-left:3px; }
   .phone-caption{ position:absolute; left:13px; right:13px; bottom:13px; font-family:var(--font-mono); font-size:0.64rem; color:rgba(255,249,248,0.9); }
   .phone-caption .tag{ display:inline-block; background:rgba(0,0,0,0.5); padding:0.18rem 0.45rem; border-radius:4px; margin-bottom:0.35rem; }
@@ -153,7 +154,8 @@
   @media (max-width:560px){ .clip-frame{ transform:rotate(calc(var(--tilt, -3deg) * 0.5)); } }
   .clip-card:hover .clip-frame, .clip-card:focus-within .clip-frame{ transform:rotate(0deg) translateY(-5px); box-shadow:0 20px 34px -16px rgba(0,0,0,0.42); }
   .clip-frame .ribbon{ position:absolute; top:9px; left:9px; font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.02em; color:var(--black); padding:0.22rem 0.45rem; border-radius:4px; z-index:2; }
-  .clip-frame .play{ display:none; }
+  .clip-frame .play{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%; background:rgba(255,249,248,0.88); display:flex; align-items:center; justify-content:center; z-index:2; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; }
+  .clip-frame.is-playing .play{ opacity:0 !important; }
   .clip-card:hover .play{ transform:translate(-50%,-50%) scale(1.08); }
   .clip-frame .play svg{ width:13px; height:13px; margin-left:2px; }
   .clip-frame.has-video .play{ opacity:0.85; }
@@ -243,7 +245,7 @@
     </div>
     <div class="hero-card-wrap reveal">
       <div class="phone-card" id="heroPhoneCard">
-        <video id="heroVideo" muted playsinline preload="metadata" src="videos/portfolio-intro.mp4"></video>
+        <video id="heroVideo" playsinline preload="none" src="videos/portfolio-intro.mp4" poster="posters/portfolio-intro.jpg"></video>
         <div class="phone-play"><svg viewBox="0 0 24 24" fill="#000"><path d="M6 4l14 8-14 8V4z"/></svg></div>
         <div class="phone-caption"><span class="tag">REEL 01</span><br>Talking head</div>
       </div>
@@ -394,18 +396,22 @@
   // skincare-beauty, haircare, home-cleaning, kitchen-food, pets, technology, health-wellbeing
 
   const PORTFOLIO = [
-    { reel:"01", title:"Cornish Seaweed Haircare", type:"testimonial", industry:"haircare", duration:"", videoSrc:"videos/cornish-seaweed.mp4", accent:"var(--coral)" },
-    { reel:"02", title:"SpeakON", type:"paid-ads", industry:"technology", duration:"", videoSrc:"videos/speakon.mp4", accent:"var(--aqua)" },
-    { reel:"03", title:"smol", type:"product-demo", industry:"home-cleaning", duration:"", videoSrc:"videos/smol.mp4", accent:"var(--sunburst)" },
-    { reel:"04", title:"Pawable", type:"lifestyle", industry:"pets", duration:"", videoSrc:"videos/pawable.mp4", accent:"var(--coral)" },
-    { reel:"05", title:"Nursem", type:"talking-head", industry:"skincare-beauty", duration:"", videoSrc:"videos/nursem.mp4", accent:"var(--aqua)" },
-    { reel:"06", title:"Vintage Cash Cow", type:"paid-ads", industry:"technology", duration:"", videoSrc:"videos/vintage-cash-cow.mp4", accent:"var(--sunburst)" },
-    { reel:"07", title:"Voy Healthcare", type:"talking-head", industry:"health-wellbeing", duration:"", videoSrc:"videos/voy-healthcare.mp4", accent:"var(--coral)" },
-    { reel:"08", title:"Ancient + Brave", type:"testimonial", industry:"health-wellbeing", duration:"", videoSrc:"videos/ancient-brave.mp4", accent:"var(--aqua)" },
-    { reel:"09", title:"Laura Geller", type:"product-demo", industry:"skincare-beauty", duration:"", videoSrc:"videos/laura-geller.mp4", accent:"var(--sunburst)" },
-    { reel:"10", title:"Life360", type:"lifestyle", industry:"technology", duration:"", videoSrc:"videos/life360.mp4", accent:"var(--coral)" },
-    { reel:"11", title:"Blue Lagoon", type:"vo-broll", industry:"skincare-beauty", duration:"", videoSrc:"videos/blue-lagoon.mp4", accent:"var(--aqua)" },
-    { reel:"12", title:"Medik8", type:"vo-broll", industry:"skincare-beauty", duration:"", videoSrc:"videos/medik8.mp4", accent:"var(--sunburst)" },
+    { reel:"01", title:"Nul Health", type:"vo-broll", industry:"health-wellbeing", duration:"", videoSrc:"videos/nul-health.mp4", poster:"posters/nul-health.jpg", accent:"var(--coral)" },
+    { reel:"02", title:"OK Beauty", type:"product-demo", industry:"skincare-beauty", duration:"", videoSrc:"videos/ok-beauty.mp4", poster:"posters/ok-beauty.jpg", accent:"var(--aqua)" },
+    { reel:"03", title:"Rootle", type:"paid-ads", industry:"technology", duration:"", videoSrc:"videos/rootle.mp4", poster:"posters/rootle.jpg", accent:"var(--sunburst)" },
+    { reel:"04", title:"Lil-Lets", type:"talking-head", industry:"health-wellbeing", duration:"", videoSrc:"videos/lil-lets.mp4", poster:"posters/lil-lets.jpg", accent:"var(--coral)" },
+    { reel:"05", title:"Medik8", type:"product-demo", industry:"skincare-beauty", duration:"", videoSrc:"videos/medik8-peptides.mp4", poster:"posters/medik8-peptides.jpg", accent:"var(--aqua)" },
+    { reel:"06", title:"Blink", type:"vo-broll", industry:"pets", duration:"", videoSrc:"videos/blink.mp4", poster:"posters/blink.jpg", accent:"var(--sunburst)" },
+    { reel:"07", title:"Purdy & Figg", type:"product-demo", industry:"home-cleaning", duration:"", videoSrc:"videos/purdy-figg.mp4", poster:"posters/purdy-figg.jpg", accent:"var(--coral)" },
+    { reel:"08", title:"Cornish Seaweed Haircare", type:"testimonial", industry:"haircare", duration:"", videoSrc:"videos/cornish-seaweed.mp4", poster:"posters/cornish-seaweed.jpg", accent:"var(--aqua)" },
+    { reel:"09", title:"SpeakON", type:"paid-ads", industry:"technology", duration:"", videoSrc:"videos/speakon.mp4", poster:"posters/speakon.jpg", accent:"var(--sunburst)" },
+    { reel:"10", title:"Pawable", type:"lifestyle", industry:"pets", duration:"", videoSrc:"videos/pawable.mp4", poster:"posters/pawable.jpg", accent:"var(--coral)" },
+    { reel:"11", title:"Nursem", type:"talking-head", industry:"skincare-beauty", duration:"", videoSrc:"videos/nursem.mp4", poster:"posters/nursem.jpg", accent:"var(--aqua)" },
+    { reel:"12", title:"Voy Healthcare", type:"talking-head", industry:"health-wellbeing", duration:"", videoSrc:"videos/voy-healthcare.mp4", poster:"posters/voy-healthcare.jpg", accent:"var(--sunburst)" },
+    { reel:"13", title:"Ancient + Brave", type:"testimonial", industry:"health-wellbeing", duration:"", videoSrc:"videos/ancient-brave.mp4", poster:"posters/ancient-brave.jpg", accent:"var(--coral)" },
+    { reel:"14", title:"Laura Geller", type:"product-demo", industry:"skincare-beauty", duration:"", videoSrc:"videos/laura-geller.mp4", poster:"posters/laura-geller.jpg", accent:"var(--aqua)" },
+    { reel:"15", title:"Life360", type:"lifestyle", industry:"technology", duration:"", videoSrc:"videos/life360.mp4", poster:"posters/life360.jpg", accent:"var(--sunburst)" },
+    { reel:"16", title:"Blue Lagoon", type:"vo-broll", industry:"skincare-beauty", duration:"", videoSrc:"videos/blue-lagoon.mp4", poster:"posters/blue-lagoon.jpg", accent:"var(--coral)" },
   ];
 
   const BRANDS = [
@@ -466,7 +472,7 @@
     grid.innerHTML = PORTFOLIO.map((item, i) => {
       const tilt = TILTS[i % TILTS.length];
       const media = item.videoSrc
-        ? `<video muted loop playsinline preload="metadata" src="${item.videoSrc}"></video>`
+        ? `<video playsinline preload="none" src="${item.videoSrc}" poster="${item.poster || ''}"></video>`
         : '';
       return `
         <article class="clip-card reveal in-view" data-type="${item.type}" data-industry="${item.industry}">
@@ -486,22 +492,22 @@
     // autoplaying sound on hover, so a click is needed for audio).
     document.querySelectorAll('.clip-frame[data-video="1"] video').forEach(vid => {
       const card = vid.closest('.clip-card');
-      showFirstFrame(vid);
-      card.addEventListener('mouseenter', () => { if (vid.paused) vid.play().catch(()=>{}); });
-      card.addEventListener('mouseleave', () => { if (vid.muted) { vid.pause(); vid.currentTime = 0.1; } });
+      const frame = vid.closest('.clip-frame');
       card.addEventListener('click', () => {
-        if (vid.paused) { vid.muted = false; vid.play().catch(()=>{}); }
-        else { vid.pause(); vid.muted = true; }
+        if (vid.paused) { pauseAllVideos(vid); vid.muted = false; vid.play().catch(()=>{}); }
+        else { vid.pause(); }
       });
+      vid.addEventListener('play', () => frame.classList.add('is-playing'));
+      vid.addEventListener('pause', () => frame.classList.remove('is-playing'));
+      vid.addEventListener('ended', () => { frame.classList.remove('is-playing'); vid.load(); });
     });
   }
 
   // Forces the browser to render the video's first frame as a static
   // thumbnail (instead of a blank black box) without playing it.
-  function showFirstFrame(vid){
-    vid.addEventListener('loadedmetadata', () => {
-      try { vid.currentTime = Math.min(0.1, (vid.duration || 1) / 2); } catch(e){}
-    }, { once: true });
+  // Pauses every video on the page except the one passed in.
+  function pauseAllVideos(except){
+    document.querySelectorAll('video').forEach(v => { if (v !== except && !v.paused) v.pause(); });
   }
 
 
@@ -581,20 +587,13 @@
   const heroVideo = document.getElementById('heroVideo');
   const heroCard = document.getElementById('heroPhoneCard');
   if (heroVideo && heroCard) {
-    showFirstFrame(heroVideo);
-    heroCard.addEventListener('mouseenter', () => { if (heroVideo.paused && heroVideo.ended === false) heroVideo.play().catch(()=>{}); });
-    heroCard.addEventListener('mouseleave', () => { if (heroVideo.muted && !heroVideo.ended) { heroVideo.pause(); } });
     heroCard.addEventListener('click', () => {
-      if (heroVideo.paused) {
-        if (heroVideo.ended) heroVideo.currentTime = 0;
-        heroVideo.muted = false;
-        heroVideo.play().catch(()=>{});
-      } else {
-        heroVideo.pause();
-        heroVideo.muted = true;
-      }
+      if (heroVideo.paused) { pauseAllVideos(heroVideo); heroVideo.muted = false; heroVideo.play().catch(()=>{}); }
+      else { heroVideo.pause(); }
     });
-    heroVideo.addEventListener('ended', () => { heroVideo.muted = true; });
+    heroVideo.addEventListener('play', () => heroCard.classList.add('is-playing'));
+    heroVideo.addEventListener('pause', () => heroCard.classList.remove('is-playing'));
+    heroVideo.addEventListener('ended', () => { heroCard.classList.remove('is-playing'); heroVideo.load(); });
   }
 
   // Reduced motion
