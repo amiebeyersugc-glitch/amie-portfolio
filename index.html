@@ -250,6 +250,8 @@
   .intro-caption{ margin-top:1rem; text-align:center; }
   .about h2{ font-size:clamp(1.6rem, 2.8vw, 2.2rem); margin:0.9rem 0 1.4rem; max-width:24ch; }
   .about p{ color:var(--ink-soft); max-width:60ch; margin-bottom:1.05rem; font-size:1rem; }
+  .about p.about-lead{ color:#000; font-size:clamp(1.08rem, 1.5vw, 1.2rem); line-height:1.6; max-width:52ch; }
+  .about p.about-line{ color:var(--berry); font-family:var(--font-display); font-style:italic; font-weight:300; font-size:clamp(1.1rem, 1.6vw, 1.25rem); margin:0.2rem 0 1.6rem; }
   .stat-row{ display:grid; grid-template-columns:repeat(4, auto); justify-content:start; gap:1.4rem 2.6rem; margin-top:2.2rem; padding-top:1.7rem; border-top:1px solid var(--line); }
   .about .stat-num{ margin:0;  font-family:var(--font-display); font-weight:300; font-size:clamp(1.6rem, 2.6vw, 2.1rem); color:var(--berry); line-height:1.1; }
   .about .stat-label{ margin-bottom:0; max-width:none;  font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); margin-top:0.3rem; }
@@ -284,7 +286,7 @@
     padding:clamp(3.5rem, 8vw, 6.5rem) 1.5rem; text-align:center; position:relative; overflow:hidden;
   }
   .contact-panel h2{ font-size:clamp(2.3rem, 5vw, 3.8rem); }
-  .contact-note{ font-size:clamp(1.7rem, 3vw, 2.2rem); color:var(--yellow); margin-top:0.9rem; transform:rotate(-2deg); display:inline-block; }
+  .contact-note{ font-size:clamp(1.15rem, 2vw, 1.45rem); color:var(--yellow); margin-top:0.9rem; transform:rotate(-2deg); display:inline-block; }
   .contact-btn{
     display:inline-flex; margin-top:2.4rem;
     font-family:var(--font-mono); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:500;
@@ -391,11 +393,12 @@
     </div>
     <div class="reveal">
       <p class="label">About</p>
-      <h2 class="display">I'm Amie, a South Wales based UGC creator creating content across <em>wellness, lifestyle, haircare, home, pets and tech.</em></h2>
-      <p>My content is grounded in real life experiences. I'm a mum of four, I work in the NHS, I'm in my 40s, I have curly hair, a Labrador, a kitten, a home that's usually mid-DIY project and enough everyday life to give me plenty to work with.</p>
-      <p>I've completed over 60 brand collaborations, from talking-head and testimonial content to product demos, paid ads, voiceovers and lifestyle-led concepts.</p>
-      <p>More than 20 years working in the NHS has taught me how to communicate clearly, listen properly and put people at ease. That naturally comes through on camera in a warm, trustworthy delivery that feels like a conversation rather than a sales pitch.</p>
-      <p>I bring that same approach to every brief: understand the audience, find the real-life angle and create content that feels natural while still doing the job the brand needs it to do.</p>
+      <h2 class="display">Good content starts with <em>understanding people.</em></h2>
+      <p class="about-lead">What matters to your audience? How does your product fit into their lives? And how can we talk about it in a way that sounds like an actual person rather than an advert?</p>
+      <p class="about-line">That's the thinking behind the content I create.</p>
+      <p>I'm a woman in my 40s, a mum of four, an NHS professional, owner of Annie the Labrador and Maggie the crazy cat, and someone whose home is usually mid-DIY project. There's plenty of real life to draw from, along with a fairly dry sense of humour and a healthy appreciation for the ridiculousness of everyday life.</p>
+      <p>More than 20 years working in the NHS has taught me how to listen properly, communicate clearly and put people at ease. On camera, my delivery is warm, calm and conversational. No exaggerated reactions, forced enthusiasm or unnecessary theatrics. Just content that feels believable.</p>
+      <p>With over 60 brand collaborations across wellness, lifestyle, haircare, home, pets and tech, I understand that good UGC takes more than being comfortable in front of a camera. It's about understanding the brief, bringing fresh ideas to the table and knowing how to communicate your brand's message without losing the personality that makes people want to listen in the first place.</p>
       <div class="stat-row" id="aboutStats"></div>
     </div>
   </div>
@@ -457,7 +460,7 @@
   <div class="contact-panel reveal">
     <div class="dots tl" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="dots br" aria-hidden="true"><span></span><span></span><span></span></div>
-    <h2 class="display">Have a project in mind?</h2>
+    <h2 class="display">Think I'd be a good fit for your brand?</h2>
     <p class="contact-note hand">tea's always on. tell me about it.</p>
     <div><a href="mailto:amiebeyers.ugc@gmail.com" class="contact-btn">Get in touch</a></div>
     <div class="contact-links">
